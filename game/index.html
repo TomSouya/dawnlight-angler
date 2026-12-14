@@ -463,49 +463,67 @@ function rodTip(){ let bend=0;
   if(G.mode==='reeling')bend=34+G.tension*.5;
   if(G.mode==='bite')bend=30;
   return {x:452+bend*.4,y:318+bend}; }
-function drawAngler(){ const bob=Math.sin(G.t*1.8)*1.6, x=238, feet=512;
-  ctx.save(); ctx.translate(0,bob*.4);
-  // legs + boots
-  ctx.strokeStyle='#33415c'; ctx.lineWidth=15; ctx.lineCap='round';
-  ctx.beginPath(); ctx.moveTo(x-4,452); ctx.lineTo(x-12,500); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x+10,452); ctx.lineTo(x+22,500); ctx.stroke();
-  ctx.fillStyle='#4a3220';
-  rr(x-26,498,30,13,5); ctx.fill(); rr(x+10,498,32,13,5); ctx.fill();
-  // coat
-  const cg=ctx.createLinearGradient(x,380,x,470);
-  cg.addColorStop(0,'#c8553d'); cg.addColorStop(1,'#9c3d2b');
-  ctx.fillStyle=cg; ctx.beginPath();
-  ctx.moveTo(x-24,392); ctx.quadraticCurveTo(x,378,x+26,392);
-  ctx.lineTo(x+30,462); ctx.quadraticCurveTo(x,474,x-28,462); ctx.closePath(); ctx.fill();
-  ctx.fillStyle='#e8d8b0'; ctx.fillRect(x-2,392,5,66);
-  ctx.fillStyle='#5d3a22'; ctx.fillRect(x-27,448,56,9);
-  ctx.fillStyle='#ffd97a'; rr(x-6,448,13,9,2); ctx.fill();
-  // scarf fluttering
-  const fl=Math.sin(G.t*3.2)*5;
-  ctx.fillStyle='#e8a13c'; ctx.beginPath();
-  ctx.moveTo(x-14,388); ctx.quadraticCurveTo(x-52,396+fl,x-66,420+fl*1.6);
-  ctx.quadraticCurveTo(x-40,414,x-12,404); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(x+2,390,19,9,.15,0,6.29); ctx.fill();
-  // head + hat
-  ctx.fillStyle='#f2c49b'; ctx.beginPath(); ctx.arc(x+4,362,21,0,6.29); ctx.fill();
-  ctx.fillStyle='#8a5a34'; ctx.beginPath(); ctx.arc(x-8,352,13,0,6.29); ctx.fill();
-  ctx.fillStyle='#2e4a3e'; ctx.beginPath(); ctx.ellipse(x+4,344,30,8,-.06,0,6.29); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(x-16,344); ctx.quadraticCurveTo(x+2,316,x+22,344);
-  ctx.closePath(); ctx.fill();
-  ctx.fillStyle='#e8a13c'; ctx.fillRect(x-15,336,38,7);
-  ctx.fillStyle='#1c2430'; ctx.beginPath(); ctx.arc(x+16,362,2.6,0,6.29); ctx.fill();
-  ctx.strokeStyle='#b4713e'; ctx.lineWidth=2.2;
-  ctx.beginPath(); ctx.arc(x+13,370,6,.3,1.7); ctx.stroke();
-  ctx.fillStyle='rgba(240,140,120,.55)';
-  ctx.beginPath(); ctx.arc(x+8,372,5,0,6.29); ctx.fill();
-  // arms to rod handle
-  ctx.strokeStyle='#b34a34'; ctx.lineWidth=13;
-  ctx.beginPath(); ctx.moveTo(x+20,404); ctx.quadraticCurveTo(x+44,420,HAND.x-8,HAND.y); ctx.stroke();
-  ctx.strokeStyle='#9c3d2b';
-  ctx.beginPath(); ctx.moveTo(x+14,418); ctx.quadraticCurveTo(x+38,438,HAND.x-26,HAND.y+14); ctx.stroke();
-  ctx.fillStyle='#f2c49b';
-  ctx.beginPath(); ctx.arc(HAND.x-6,HAND.y,8,0,6.29); ctx.fill();
-  ctx.beginPath(); ctx.arc(HAND.x-26,HAND.y+14,7.4,0,6.29); ctx.fill();
+function drawAngler(){ const x=238, feet=512;
+  // soft-clay wobble: idle sway, lean back while charging, swing on cast,
+  // whole-body shake while reeling — like a little dough figure.
+  let lean=Math.sin(G.t*1.8)*.035, squash=1+Math.sin(G.t*3.6)*.012;
+  if(G.mode==='charging')lean=-.06-G.power*.0016;
+  if(G.mode==='casting')lean=.16*Math.sin(G.castT*Math.PI);
+  if(G.mode==='reeling'){ lean=.09+Math.sin(G.t*22)*.02*(G.tension/60);
+    squash=1+Math.sin(G.t*22)*.02; }
+  if(G.mode==='caught')lean=Math.sin(G.t*7)*.07;
+  // soft ground shadow
+  ctx.fillStyle='rgba(20,30,40,.28)';
+  ctx.beginPath(); ctx.ellipse(x+2,feet+4,52,10,0,0,6.29); ctx.fill();
+  ctx.save(); ctx.translate(x,feet); ctx.rotate(lean); ctx.scale(2-squash,squash);
+  ctx.translate(-x,-feet);
+  const clay=(cx,cy,rx,ry,c1,c2,rot=0)=>{ const g=ctx.createRadialGradient(
+      cx-rx*.4,cy-ry*.5,rx*.15,cx,cy,rx*1.25);
+    g.addColorStop(0,c1); g.addColorStop(1,c2); ctx.fillStyle=g;
+    ctx.beginPath(); ctx.ellipse(cx,cy,rx,ry,rot,0,6.29); ctx.fill(); };
+  // stubby legs + round boots
+  clay(x-15,486,13,24,'#5a6d8c','#42536e',.12);
+  clay(x+17,486,13,24,'#5a6d8c','#42536e',-.12);
+  clay(x-19,508,19,9,'#7a5a3e','#5d422a');
+  clay(x+23,508,19,9,'#7a5a3e','#5d422a');
+  // dough body: one soft rounded blob of a coat
+  clay(x,428,44,52,'#d96a4e','#b34a34');
+  clay(x+3,442,30,38,'#e07a58','#c2543c');
+  ctx.fillStyle='rgba(255,235,210,.85)';
+  ctx.beginPath(); ctx.ellipse(x+16,414,5,26,.1,0,6.29); ctx.fill();
+  clay(x,462,40,12,'#6d4a2e','#54381f');
+  clay(x+8,462,9,7,'#ffd97a','#e0aa3e');
+  // scarf: soft torus + fluttering tail
+  const fl=Math.sin(G.t*3.2)*6;
+  ctx.fillStyle='#eda83e'; ctx.beginPath();
+  ctx.moveTo(x-22,392); ctx.quadraticCurveTo(x-62,398+fl,x-72,428+fl*1.7);
+  ctx.quadraticCurveTo(x-66,442,x-50,434);
+  ctx.quadraticCurveTo(x-34,420,x-18,408); ctx.closePath(); ctx.fill();
+  clay(x,390,30,13,'#f2b04e','#d98f2e',.08);
+  // big round clay head
+  clay(x+2,352,34,32,'#f6cfA6','#e8b183');
+  clay(x-14,338,16,12,'rgba(255,240,220,.5)','rgba(255,240,220,0)');
+  // floppy clay hat
+  clay(x+2,326,40,11,'#4a6d5a','#37543f',-.05);
+  clay(x+2,312,25,19,'#527a63','#3d5c48');
+  clay(x+2,324,26,6,'#eda83e','#d98f2e');
+  // simple dot eyes, tiny mouth, blush
+  ctx.fillStyle='#2c2c34';
+  ctx.beginPath(); ctx.arc(x+15,354,3.4,0,6.29); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+28,353,3.1,0,6.29); ctx.fill();
+  ctx.strokeStyle='#a8663c'; ctx.lineWidth=2.6; ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(x+21,364,7,.25,2.4); ctx.stroke();
+  ctx.fillStyle='rgba(242,150,130,.5)';
+  ctx.beginPath(); ctx.ellipse(x+6,366,7,4.6,0,0,6.29); ctx.fill();
+  // short dough arms reaching to the rod handle
+  ctx.strokeStyle='#c2543c'; ctx.lineWidth=19; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x+30,410);
+  ctx.quadraticCurveTo(x+52,424,HAND.x-10,HAND.y); ctx.stroke();
+  ctx.strokeStyle='#b34a34';
+  ctx.beginPath(); ctx.moveTo(x+24,430);
+  ctx.quadraticCurveTo(x+44,444,HAND.x-28,HAND.y+15); ctx.stroke();
+  clay(HAND.x-8,HAND.y,11,10,'#f6cfa6','#e8b183');
+  clay(HAND.x-28,HAND.y+15,10,9,'#f6cfa6','#e8b183');
   ctx.restore();
   // rod with bend
   const tip=rodTip();

@@ -4,7 +4,9 @@
 // and screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
 // judge reads, with the vendored make.fun library. Dawnlight Angler is a dawn-lake fishing game:
 // charge a cast, watch fish shadows circle the bobber, hook on the cue, then fight the fish in with a
-// tension needle kept in the green. Ten species, a catch log and tackle shop that show what the day
+// tension needle kept in the green. The angler is drawn as a soft-clay figure — big round head,
+// dough body, stubby limbs — swaying, leaning and shaking with each phase of the cast. Ten species,
+// a catch log and tackle shop that show what the day
 // was worth, a 600-coin target before the sun is up, synthesized sound, all drawn on one canvas.
 // Screenshots of real play (title, mid-reel fight, catch card, log & shop) are in screenshots/.
 //
