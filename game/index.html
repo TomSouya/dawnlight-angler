@@ -486,9 +486,21 @@ function drawAngler(){ const x=238, feet=512;
   clay(x+17,486,13,24,'#5a6d8c','#42536e',-.12);
   clay(x-19,508,19,9,'#7a5a3e','#5d422a');
   clay(x+23,508,19,9,'#7a5a3e','#5d422a');
-  // dough body: one soft rounded blob of a coat
-  clay(x,428,44,52,'#d96a4e','#b34a34');
-  clay(x+3,442,30,38,'#e07a58','#c2543c');
+  // dough body: one soft rounded blob of a coat, pastel coral with
+  // low-poly facet shading (Big Walk-style soft pastel planes)
+  clay(x,428,44,52,'#eda08a','#d97a63');
+  clay(x+3,442,30,38,'#f2b09a','#e08a70');
+  ctx.save(); ctx.beginPath(); ctx.ellipse(x,428,44,52,0,0,6.29); ctx.clip();
+  ctx.fillStyle='rgba(255,214,196,.35)';
+  ctx.beginPath(); ctx.moveTo(x-44,400); ctx.lineTo(x-6,384); ctx.lineTo(x+4,440);
+  ctx.lineTo(x-30,470); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='rgba(190,100,80,.22)';
+  ctx.beginPath(); ctx.moveTo(x+44,404); ctx.lineTo(x+10,440); ctx.lineTo(x+26,478);
+  ctx.lineTo(x+46,462); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='rgba(255,230,214,.28)';
+  ctx.beginPath(); ctx.moveTo(x-6,384); ctx.lineTo(x+30,398); ctx.lineTo(x+10,440);
+  ctx.lineTo(x+4,440); ctx.closePath(); ctx.fill();
+  ctx.restore();
   ctx.fillStyle='rgba(255,235,210,.85)';
   ctx.beginPath(); ctx.ellipse(x+16,414,5,26,.1,0,6.29); ctx.fill();
   clay(x,462,40,12,'#6d4a2e','#54381f');
@@ -500,13 +512,20 @@ function drawAngler(){ const x=238, feet=512;
   ctx.quadraticCurveTo(x-66,442,x-50,434);
   ctx.quadraticCurveTo(x-34,420,x-18,408); ctx.closePath(); ctx.fill();
   clay(x,390,30,13,'#f2b04e','#d98f2e',.08);
-  // big round clay head
-  clay(x+2,352,34,32,'#f6cfA6','#e8b183');
-  clay(x-14,338,16,12,'rgba(255,240,220,.5)','rgba(255,240,220,0)');
-  // floppy clay hat
-  clay(x+2,326,40,11,'#4a6d5a','#37543f',-.05);
-  clay(x+2,312,25,19,'#527a63','#3d5c48');
-  clay(x+2,324,26,6,'#eda83e','#d98f2e');
+  // big round clay head, cream pastel with a soft facet plane
+  clay(x+2,352,34,32,'#f8dcc0','#eec39e');
+  ctx.save(); ctx.beginPath(); ctx.ellipse(x+2,352,34,32,0,0,6.29); ctx.clip();
+  ctx.fillStyle='rgba(255,244,226,.4)';
+  ctx.beginPath(); ctx.moveTo(x-32,330); ctx.lineTo(x+6,322); ctx.lineTo(x-2,368);
+  ctx.lineTo(x-30,372); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='rgba(216,160,120,.2)';
+  ctx.beginPath(); ctx.moveTo(x+36,338); ctx.lineTo(x+12,384); ctx.lineTo(x-2,368);
+  ctx.lineTo(x+6,322); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // floppy clay hat in sage pastel
+  clay(x+2,326,40,11,'#8fb49a','#6f947c',-.05);
+  clay(x+2,312,25,19,'#9dbfa8','#7ba389');
+  clay(x+2,324,26,6,'#f2c46d','#e0aa4e');
   // simple dot eyes, tiny mouth, blush
   ctx.fillStyle='#2c2c34';
   ctx.beginPath(); ctx.arc(x+15,354,3.4,0,6.29); ctx.fill();
